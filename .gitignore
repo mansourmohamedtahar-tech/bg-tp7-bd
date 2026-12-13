@@ -1,0 +1,12 @@
+# Environnements virtuels Python
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Fichiers temporaires Python
+__pycache__/
+*.pyc
+
+# Fichiers confidentiels
+.env
