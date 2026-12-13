@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Console Tableau</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Données JSON</h1>
+
+   
+    <pre id="jsonData">{{ data | tojson(indent=2) }}</pre>
+
+   
+    <a href="/" class="button">Retour</a>
+
+
+    
+    <script type="application/json" id="donnees">
+        {{ data | tojson }}
+    </script>
+
+    <script>
+        "use strict";
+
+       
+        const data = JSON.parse(
+            document.getElementById("donnees").textContent
+        );
+
+       
+        console.log(data);
+    </script>
+
+</body>
+</html>

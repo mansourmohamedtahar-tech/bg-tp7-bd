@@ -1,0 +1,47 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Modifier une personne</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>Modifier une personne</h1>
+
+    <!-- Cours slide 107 : formulaire utilisant POST -->
+    <form action="/updatePerson" method="POST">
+
+        ID :
+        <input type="number" name="valId" id="form_id"
+               min="1" required>
+        <br><br>
+
+        Nom :
+        <input type="text" name="valNom" id="form_nom" required>
+        <br><br>
+
+        Prénom :
+        <input type="text" name="valPrenom" id="form_prenom" required>
+        <br><br>
+
+        Points :
+        <input type="number" name="valPoints" id="form_points"
+               required>
+        <br><br>
+
+        <div class="buttons">
+
+            <input type="submit" value="Modifier">
+
+            <a href="/" class="button">Annuler</a>
+
+        </div>
+
+    </form>
+
+</body>
+</html>

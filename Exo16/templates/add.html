@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ajouter une personne</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Flask : url_for() génère le chemin du fichier CSS. -->
+</head>
+
+<body>
+
+    <h1>Ajouter une personne</h1>
+
+    <form action="/addPerson" method="POST">
+        <!-- Slide 107 : action indique la route qui reçoit les données.
+             Slide 107 : method="POST" permet d'envoyer les données du formulaire. -->
+
+        <label for="form_nom">Nom :</label>
+        <!-- HTML de base : label décrit le champ. -->
+
+        <input type="text" id="form_nom" name="valNom" required>
+        <!-- HTML de base : champ de saisie du nom.
+             name="valNom" correspond à request.form["valNom"] dans app.py. -->
+
+        <br><br>
+
+        <label for="form_prenom">Prénom :</label>
+
+        <input type="text" id="form_prenom" name="valPrenom" required>
+        <!-- name="valPrenom" correspond à request.form["valPrenom"]. -->
+
+        <br><br>
+
+        <label for="form_points">Points :</label>
+
+        <input type="number" id="form_points" name="valPoints" required>
+        <!-- HTML de base : champ numérique.
+             name="valPoints" correspond à request.form["valPoints"]. -->
+
+        <br><br>
+
+        <button type="submit" id="btnAjouter">Ajouter</button>
+        <!-- HTML de base : envoie le formulaire vers /addPerson. -->
+
+        <a href="/">Annuler</a>
+        <!-- HTML de base : lien de retour vers la page principale. -->
+
+    </form>
+
+</body>
+</html>

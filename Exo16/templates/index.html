@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+   
+    <title>Gestion des personnes</title>
+  
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+   
+</head>
+
+<body>
+
+    <h1>Liste des personnes</h1>
+   
+
+    <table id="tablePersons">
+        >
+
+        <thead>
+            <tr>
+                <th>Sél.</th>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Points</th>
+                
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for personne in data %}
+            <!-- Slide 104 : boucle  pour parcourir les données reçues de Flask. -->
+
+            <tr>
+                <td>
+                    <input type="checkbox" class="selectLine">
+                  
+                </td>
+
+                <td>{{ personne[0] }}</td>
+              
+
+                <td>{{ personne[1] }}</td>
+               
+
+                <td>{{ personne[2] }}</td>
+                
+
+                <td>{{ personne[3] }}</td>
+               
+            </tr>
+
+            {% endfor %}
+           
+
+        </tbody>
+    </table>
+
+    <div id="resume">
+        Nombre de lignes : {{ lignes }} |
+        Total des points : {{ points }}
+        <!--
+             Slide 104 : transmission des données vers le template. -->
+    </div>
+
+    <div id="controls">
+
+        <form action="/formAdd" method="get">
+          
+
+            <button type="submit" id="btnAjouter">Ajouter</button>
+           
+        </form>
+
+        <form action="/formUpdate" method="get">
+            
+
+            <button type="submit" id="btnModifier">Modifier</button>
+        </form>
+
+        <form action="/formDelete" method="get">
+            
+
+            <button type="submit" id="btnSupprimer">Supprimer</button>
+        </form>
+
+        <form action="/dataJson" method="get">
+           
+
+            <button type="submit" id="btnConsole">Console Tableau</button>
+        </form>
+
+    </div>
+
+</body>
+</html>

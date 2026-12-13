@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mise à jour</title>
+</head>
+<body>
+
+    <!-- slide 107 : formulaire utilisant la méthode POST -->
+    <form action="/updatePerson" method="POST">
+
+        <!-- identifiant de la personne à modifier -->
+        id :
+        <input type="number" name="valId" id="form_id">
+        <br><br>
+
+        <!-- slide 107 : attribut name pour récupérer la valeur -->
+        Nom :
+        <input type="text" name="valNom" id="form_nom">
+        <br><br>
+
+        Prénom :
+        <input type="text" name="valPrenom" id="form_prenom">
+        <br><br>
+
+        Points :
+        <input type="number" name="valPoints" id="form_points">
+        <br><br>
+
+        <input type="submit" value="Edit">
+
+    </form>
+
+</body>
+</html>

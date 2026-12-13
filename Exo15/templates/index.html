@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gestion des personnes</title>
+</head>
+<body>
+
+    <h1>Liste des personnes</h1>
+
+    
+
+    <!-- Affichage des personnes récupérées depuis la base de données. -->
+    <table border="1">
+
+        <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Points</th>
+        </tr>
+
+        {% for personne in data %}
+        <tr>
+            <td>{{ personne[0] }}</td>
+            <td>{{ personne[1] }}</td>
+            <td>{{ personne[2] }}</td>
+            <td>{{ personne[3] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    <a href="/formAdd">Ajouter</a> |
+<a href="/formUpdate">Modifier</a> |
+<a href="/formDelete">Supprimer</a>
+
+<br><br>
+</body>
+</html>
